@@ -48,7 +48,7 @@ registerRoute(
 );
 
 // Push notification handling
-self.addEventListener("push", (event: PushEvent) => {
+self.addEventListener("push", (event) => {
   console.log("Push event received:", event);
 
   if (!event.data) {
@@ -63,15 +63,12 @@ self.addEventListener("push", (event: PushEvent) => {
     const notificationOptions: NotificationOptions = {
       body: payload.body,
       icon: payload.icon || "/icons/icon-192.png",
-      badge: payload.badge || "/icons/badge-72.png",
       tag: payload.tag || "default",
       data: {
         url: payload.url || "/",
         ...payload.data,
       },
-      requireInteraction: payload.requireInteraction || false,
       vibrate: payload.vibrate || undefined,
-      timestamp: Date.now(),
     };
 
     event.waitUntil(
@@ -85,7 +82,6 @@ self.addEventListener("push", (event: PushEvent) => {
       self.registration.showNotification("DueSoon", {
         body: "You have a new notification",
         icon: "/icons/icon-192.png",
-        badge: "/icons/badge-72.png",
         data: { url: "/" },
       })
     );
@@ -93,7 +89,7 @@ self.addEventListener("push", (event: PushEvent) => {
 });
 
 // Notification click handling
-self.addEventListener("notificationclick", (event: NotificationEvent) => {
+self.addEventListener("notificationclick", (event) => {
   console.log("Notification click:", event);
 
   event.notification.close();
@@ -148,11 +144,12 @@ self.addEventListener("notificationclick", (event: NotificationEvent) => {
 });
 
 // Background sync for when connection is restored
-self.addEventListener("sync", (event: SyncEvent) => {
-  console.log("Background sync:", event.tag);
+self.addEventListener("sync", (event) => {
+  const anyEvent = event as any;
+  console.log("Background sync:", anyEvent.tag);
 
-  if (event.tag === "sync-items") {
-    event.waitUntil(syncItems());
+  if (anyEvent.tag === "sync-items") {
+    anyEvent.waitUntil(syncItems());
   }
 });
 
