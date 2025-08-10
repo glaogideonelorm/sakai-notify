@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useTheme } from "../contexts/ThemeContext";
 
 interface HeaderProps {
@@ -59,7 +59,7 @@ export function Header({
     }
   };
 
-  const formatLastSync = (timestamp: string | null) => {
+  const formatLastSync = (timestamp?: string | null) => {
     if (!timestamp) return "Never";
 
     const date = new Date(timestamp);
@@ -142,7 +142,7 @@ export function Header({
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .app-header {
           background: var(--bg-primary);
           border-bottom: 1px solid var(--border-color);

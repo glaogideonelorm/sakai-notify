@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useTheme } from "../contexts/ThemeContext";
 
 interface LoginPageProps {
@@ -14,9 +14,9 @@ export default function LoginPage({
 }: LoginPageProps) {
   const [studentId, setStudentId] = useState("");
   const [pin, setPin] = useState("");
-  const { theme, toggleTheme, isDark } = useTheme();
+  const { toggleTheme, isDark } = useTheme();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (studentId.trim() && pin.trim()) {
       onLogin(studentId.trim(), pin.trim());

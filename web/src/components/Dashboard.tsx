@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Item } from "../lib/db";
 import { SummaryStats } from "./SummaryStats";
 import {
@@ -239,7 +239,7 @@ export function Dashboard({
         )}
       </div>
 
-      <style jsx>{`
+      <style>{`
         .dashboard {
           min-height: calc(100vh - 80px);
           padding: 1.5rem 0;

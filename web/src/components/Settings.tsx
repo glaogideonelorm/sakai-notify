@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { db, UserPreferences } from "../lib/db";
 import { sendTestPush, getUserId, getPushStatus } from "../lib/api";
 
@@ -376,7 +376,7 @@ export function Settings({ onClose }: SettingsProps) {
           </button>
         </div>
 
-        <style jsx>{`
+        <style>{`
           .settings-overlay {
             position: fixed;
             top: 0;

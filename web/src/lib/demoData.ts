@@ -11,6 +11,7 @@ export const demoItems: Item[] = [
     due_at: new Date(Date.now() + 2 * 3600 * 1000).toISOString(), // Due in 2 hours
     posted_at: new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString(), // Posted 7 days ago
     status: "open",
+    fingerprint: "demo-1",
   },
   {
     id: "2",
@@ -21,6 +22,7 @@ export const demoItems: Item[] = [
     due_at: new Date(Date.now() + 5 * 3600 * 1000).toISOString(), // Due in 5 hours
     posted_at: new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString(), // Posted 3 days ago
     status: "open",
+    fingerprint: "demo-2",
   },
   {
     id: "3",
@@ -31,6 +33,7 @@ export const demoItems: Item[] = [
     due_at: new Date(Date.now() + 2 * 24 * 3600 * 1000).toISOString(), // Due in 2 days
     posted_at: new Date(Date.now() - 5 * 24 * 3600 * 1000).toISOString(), // Posted 5 days ago
     status: "open",
+    fingerprint: "demo-3",
   },
   {
     id: "4",
@@ -41,6 +44,7 @@ export const demoItems: Item[] = [
     due_at: new Date(Date.now() + 5 * 24 * 3600 * 1000).toISOString(), // Due in 5 days
     posted_at: new Date(Date.now() - 2 * 24 * 3600 * 1000).toISOString(), // Posted 2 days ago
     status: "open",
+    fingerprint: "demo-4",
   },
   {
     id: "5",
@@ -51,6 +55,7 @@ export const demoItems: Item[] = [
     due_at: new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString(), // Due in 1 week
     posted_at: new Date(Date.now() - 1 * 24 * 3600 * 1000).toISOString(), // Posted 1 day ago
     status: "open",
+    fingerprint: "demo-5",
   },
   {
     id: "6",
@@ -61,6 +66,7 @@ export const demoItems: Item[] = [
     due_at: new Date(Date.now() + 10 * 24 * 3600 * 1000).toISOString(), // Due in 10 days
     posted_at: new Date(Date.now() - 4 * 24 * 3600 * 1000).toISOString(), // Posted 4 days ago
     status: "open",
+    fingerprint: "demo-6",
   },
   {
     id: "7",
@@ -71,6 +77,7 @@ export const demoItems: Item[] = [
     due_at: new Date(Date.now() + 14 * 24 * 3600 * 1000).toISOString(), // Due in 2 weeks
     posted_at: new Date(Date.now() - 6 * 24 * 3600 * 1000).toISOString(), // Posted 6 days ago
     status: "open",
+    fingerprint: "demo-7",
   },
   {
     id: "8",
@@ -81,6 +88,7 @@ export const demoItems: Item[] = [
     due_at: new Date(Date.now() + 21 * 24 * 3600 * 1000).toISOString(), // Due in 3 weeks
     posted_at: new Date(Date.now() - 8 * 24 * 3600 * 1000).toISOString(), // Posted 8 days ago
     status: "open",
+    fingerprint: "demo-8",
   },
   {
     id: "9",
@@ -91,6 +99,7 @@ export const demoItems: Item[] = [
     due_at: null, // No due date
     posted_at: new Date(Date.now() - 9 * 24 * 3600 * 1000).toISOString(), // Posted 9 days ago
     status: "open",
+    fingerprint: "demo-9",
   },
   {
     id: "10",
@@ -101,5 +110,6 @@ export const demoItems: Item[] = [
     due_at: new Date(Date.now() - 2 * 24 * 3600 * 1000).toISOString(), // Overdue by 2 days
     posted_at: new Date(Date.now() - 12 * 24 * 3600 * 1000).toISOString(), // Posted 12 days ago
     status: "open",
+    fingerprint: "demo-10",
   },
 ];

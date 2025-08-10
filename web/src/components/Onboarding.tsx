@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   saveCredentials,
   subscribeToPush,
@@ -14,7 +14,7 @@ interface OnboardingProps {
 interface StepProps {
   title: string;
   description: string;
-  children: React.ReactNode;
+  children: ReactNode;
   onNext?: () => void;
   nextLabel?: string;
   isLoading?: boolean;
@@ -123,7 +123,7 @@ export function Onboarding({ onComplete }: OnboardingProps) {
       onNext={handleCredentialsSubmit}
       nextLabel="Save Credentials"
       isLoading={isLoading}
-      canProceed={username.trim() && password.trim()}
+      canProceed={Boolean(username.trim() && password.trim())}
     >
       <div className="credentials-form">
         {error && <div className="error-message">⚠️ {error}</div>}
@@ -292,7 +292,7 @@ export function Onboarding({ onComplete }: OnboardingProps) {
         {steps[currentStep]}
       </div>
 
-      <style jsx>{`
+      <style>{`
         .onboarding {
           min-height: 100vh;
           display: flex;

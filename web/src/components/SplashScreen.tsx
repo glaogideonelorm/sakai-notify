@@ -1,5 +1,3 @@
-import React from "react";
-
 interface SplashScreenProps {
   message?: string;
   progress?: number;

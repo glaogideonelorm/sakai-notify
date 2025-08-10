@@ -3,6 +3,9 @@
   publish = "web/dist"
   functions = "netlify/functions"
 
+[build.environment]
+  NODE_VERSION = "20"
+
 [dev]
   # Start the framework (Vite) dev server from the web workspace
   command = "npm --workspace web run dev"

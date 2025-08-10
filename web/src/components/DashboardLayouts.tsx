@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Item } from "../lib/db";
 
 interface LayoutProps {
@@ -228,7 +228,6 @@ export function CalendarLayout({ items, onItemClick }: LayoutProps) {
   const getDaysInMonth = (month: Date) => {
     const year = month.getFullYear();
     const monthNum = month.getMonth();
-    const firstDay = new Date(year, monthNum, 1);
     const lastDay = new Date(year, monthNum + 1, 0);
 
     const days = [];

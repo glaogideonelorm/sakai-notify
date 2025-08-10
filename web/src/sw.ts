@@ -48,7 +48,7 @@ registerRoute(
 );
 
 // Push notification handling
-self.addEventListener("push", (event) => {
+self.addEventListener("push", (event: PushEvent) => {
   console.log("Push event received:", event);
 
   if (!event.data) {
@@ -69,7 +69,6 @@ self.addEventListener("push", (event) => {
         url: payload.url || "/",
         ...payload.data,
       },
-      actions: payload.actions || [],
       requireInteraction: payload.requireInteraction || false,
       vibrate: payload.vibrate || undefined,
       timestamp: Date.now(),
@@ -94,7 +93,7 @@ self.addEventListener("push", (event) => {
 });
 
 // Notification click handling
-self.addEventListener("notificationclick", (event) => {
+self.addEventListener("notificationclick", (event: NotificationEvent) => {
   console.log("Notification click:", event);
 
   event.notification.close();
@@ -149,7 +148,7 @@ self.addEventListener("notificationclick", (event) => {
 });
 
 // Background sync for when connection is restored
-self.addEventListener("sync", (event) => {
+self.addEventListener("sync", (event: SyncEvent) => {
   console.log("Background sync:", event.tag);
 
   if (event.tag === "sync-items") {
@@ -175,11 +174,14 @@ async function syncItems() {
 self.addEventListener("online", () => {
   console.log("Service worker detected online");
   // Trigger sync when back online
-  self.registration.sync.register("sync-items").catch(console.error);
+  if ("sync" in self.registration) {
+    // @ts-expect-error Background Sync may not be in lib types
+    self.registration.sync.register("sync-items").catch(console.error);
+  }
 });
 
 // Message handling from main app
-self.addEventListener("message", (event) => {
+self.addEventListener("message", (event: ExtendableMessageEvent) => {
   console.log("Service worker received message:", event.data);
 
   if (event.data && event.data.type === "SKIP_WAITING") {
@@ -188,18 +190,18 @@ self.addEventListener("message", (event) => {
 
   if (event.data && event.data.type === "GET_VERSION") {
     event.ports[0].postMessage({
-      version: process.env.npm_package_version || "1.0.0",
+      version: "1.0.0",
     });
   }
 });
 
 // Installation handling
-self.addEventListener("install", (event) => {
+self.addEventListener("install", () => {
   console.log("Service worker installing...");
   self.skipWaiting();
 });
 
-self.addEventListener("activate", (event) => {
+self.addEventListener("activate", (event: ExtendableEvent) => {
   console.log("Service worker activating...");
   event.waitUntil(self.clients.claim());
 });

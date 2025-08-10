@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { db, Item } from "./lib/db";
 import { fetchItems, getUserId } from "./lib/api";
@@ -230,7 +230,7 @@ function AppContent() {
 
       {showSettings && <Settings onClose={() => setShowSettings(false)} />}
 
-      <style jsx>{`
+      <style>{`
         .app-container {
           min-height: 100vh;
           background: var(--bg-primary);
