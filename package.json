@@ -1,0 +1,23 @@
+{
+  "name": "sakai-notify",
+  "private": true,
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "npm --workspace web run build",
+    "serve:functions": "netlify functions:serve",
+    "db:init": "psql \"$DATABASE_URL\" -f db/001_init.sql",
+    "gen:vapid": "node -e \"console.log(require('web-push').generateVAPIDKeys())\""
+  },
+  "dependencies": {
+    "@netlify/functions": "^2.7.0",
+    "axios": "^1.11.0",
+    "axios-cookiejar-support": "^4.0.6",
+    "cheerio": "^1.1.2",
+    "pg": "^8.16.3",
+    "tough-cookie": "^4.1.4",
+    "web-push": "^3.6.7"
+  }
+}
