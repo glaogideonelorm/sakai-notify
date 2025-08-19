@@ -240,4 +240,3 @@ To adapt for other Sakai instances, update the base URL in `shared/sakaiClient.j
 
 ## 📄 License
 
-MIT License - feel free to use this for your own Sakai monitoring needs!
